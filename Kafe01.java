@@ -1,15 +1,11 @@
 import java.util.Scanner;
 public class Kafe01 {
 
-public static void menu(String namaPelanggan, boolean isMember, int jamKunjung) {
+public static void menu(String namaPelanggan, boolean isMember) {
     System.out.println("Selamat datang, " + namaPelanggan + "!");
 
     if (isMember) {
         System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-    }
-
-    if (jamKunjung >= 14 && jamKunjung <= 16) {
-        System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
     }
 
     System.out.println("===== MENU RESTO KAFE =====");
@@ -25,18 +21,22 @@ public static void menu(String namaPelanggan, boolean isMember, int jamKunjung) 
 
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
+    menu("Andi", true);
 
-    System.out.print("Masukkan Nama Pelanggan : ");
-    String namaPelanggan = sc.nextLine();
+    System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
+    int pilihanMenu = sc.nextInt();
+    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+    int banyakItem = sc.nextInt();
 
-    System.out.print("Apakah anda member? (y/n) : ");
-    char member = sc.next().charAt(0); 
+    int totalBayar = hitungTotalHarga01(pilihanMenu, banyakItem);
+    
+    System.out.println("Total Harga untuk pesanan anda adalah: " + totalBayar);
+}
 
-    System.out.print("Masukkan jam kunjung anda : ");
-    int jamKunjung = sc.nextInt();
+public static int hitungTotalHarga01(int pilihanMenu, int banyakItem) {
+    int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 
-    boolean isMember = member == 'y' || member == 'Y';
-
-    menu(namaPelanggan, isMember, jamKunjung);
+    int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+    return hargaTotal;
 }
 }
