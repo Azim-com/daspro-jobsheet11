@@ -21,22 +21,64 @@ public static void menu(String namaPelanggan, boolean isMember) {
 
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
-    menu("Andi", true);
+    menu("Azim", true);
+    System.out.print("Masukkan kode promo (NO jika tidak ada): ");
+    String kodePromo = sc.nextLine();
 
-    System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
-    int pilihanMenu = sc.nextInt();
-    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-    int banyakItem = sc.nextInt();
+    int total = 0;
 
-    int totalBayar = hitungTotalHarga01(pilihanMenu, banyakItem);
-    
-    System.out.println("Total Harga untuk pesanan anda adalah: " + totalBayar);
+    while (true) {
+        System.out.print("Masukkan nomor menu (0 untuk selesai): ");
+        int pilihanMenu = sc.nextInt();
+
+        if (pilihanMenu == 0) {
+            break;
+        }
+
+        if (pilihanMenu < 1 || pilihanMenu > 6) {
+            System.out.println("Menu tidak tersedia");
+            continue;
+        }
+
+        System.out.print("Masukkan jumlah pesanan anda: ");
+        int jumlah = sc.nextInt();
+
+        if (jumlah <= 0) {
+            System.out.println("Jumlah tidak valid");
+            continue;
+        }
+
+        total += hitungTotalHarga01(pilihanMenu, jumlah);
+    }
+    int diskon = hitungDiskon(total, kodePromo, true);
+    System.out.println("Total Keseluruhan adalah : Rp. " + (total - diskon));
 }
 
 public static int hitungTotalHarga01(int pilihanMenu, int banyakItem) {
     int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 
-    int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
-    return hargaTotal;
+    if (pilihanMenu < 1 || pilihanMenu > 6) {
+        return -1;
+    }
+
+    return hargaItems[pilihanMenu - 1] * banyakItem;
+}
+
+public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+    int persenDiskon = 0;
+
+    if (kodePromo.equals("DISKON50")) {
+        persenDiskon = 50;
+    } else if (kodePromo.equals("DISKON30")) {
+        persenDiskon = 30;
+    } else {
+        System.out.println("Kode promo invalid");
+    }
+
+    if (isMember) {
+        persenDiskon += 10;
+    }
+
+    return total * persenDiskon / 100;
 }
 }
